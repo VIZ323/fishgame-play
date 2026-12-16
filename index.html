@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k2IIAS0U+yeEoPLw0JGzsMWHKqTGf9Tl+z0G6NPi98o=' 'sha256-hAkTxRraTV7Qn6j8SrDMYPzSgl6IAz4CqsMjMp1azz4='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>沉木林 · 试玩</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at top,#185757,#031f28);color:#fff4ce;font-family:system-ui}main{padding:24px}h1{font:32px Songti SC,serif;letter-spacing:.18em}p{color:#c0e1d8;line-height:1.7}</style><main><h1>沉木林</h1><p>正在打开水景…</p></main><script>(async()=>{
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hpGlbbuSMrwzfHuSODR8ewRLajKHh0S1HWy7FlLPtg0=' 'sha256-0UnKc5qiYEOwXkaCIJ4Ru5p0jvkRwrDuVWkWsRns8L0='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>沉木林 · 试玩</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at top,#185757,#031f28);color:#fff4ce;font-family:system-ui}main{padding:24px}h1{font:32px Songti SC,serif;letter-spacing:.18em}p{color:#c0e1d8;line-height:1.7}</style><main><h1>沉木林</h1><p>正在打开水景…</p></main><script>(async()=>{
  const msg=document.querySelector('p')
  const token=location.hash.slice(1)
  if(!/^[A-Za-z0-9_-]{43}$/.test(token)){msg.textContent='请用收到的完整试玩链接打开，保留 # 后的内容。';return}
@@ -6,12 +6,12 @@
  try{
  const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
- const response=await fetch('./f85267eb35ca89da.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+ const response=await fetch('./6703cadfe16c039b.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
  if(!response.ok)throw Error('download')
  const packet=new Uint8Array(await response.arrayBuffer())
  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},key,packet.subarray(12))
  const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',html)),x=>x.toString(16).padStart(2,'0')).join('')
- if(sum!=='bbec126267a01c7b3c0524832d017ce17951fa33f1fc103cc4f939a0d926034e')throw Error('content')
+ if(sum!=='707ace2ba6dfd2e503a246e502dcb5bf829e2a3ca5cceeea48987895b45cd602')throw Error('content')
  document.open();document.write(new TextDecoder().decode(html));document.close()
  }catch(e){msg.textContent=e.name==='OperationError'?'链接密钥无效，请重新打开完整试玩链接。':'未能打开水景，请检查网络后刷新。'}
 })()</script></html>
